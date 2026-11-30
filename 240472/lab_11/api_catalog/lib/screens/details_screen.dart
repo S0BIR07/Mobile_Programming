@@ -44,7 +44,7 @@ class DetailsScreen extends StatelessWidget {
                         return Image.network(
                           url,
                           fit: BoxFit.contain,
-                          errorBuilder: (_, __, ___) =>
+                          errorBuilder: (_, _, _) =>
                               const Icon(Icons.broken_image, size: 64),
                         );
                       },
