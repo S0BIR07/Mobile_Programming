@@ -56,7 +56,7 @@ class PeopleScreen extends StatelessWidget {
                   builder: (context, favState) {
                     return ListView.separated(
                       itemCount: people.length + 1,
-                      separatorBuilder: (_, __) => const Divider(height: 1),
+                      separatorBuilder: (_, _) => const Divider(height: 1),
                       itemBuilder: (context, index) {
                         if (index == people.length) {
                           return Padding(

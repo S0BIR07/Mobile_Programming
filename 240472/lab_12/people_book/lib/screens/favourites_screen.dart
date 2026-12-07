@@ -62,7 +62,7 @@ class FavouritesScreen extends StatelessWidget {
                     ? const Center(child: Text('No saved favourites'))
                     : ListView.separated(
                         itemCount: state.favourites.length,
-                        separatorBuilder: (_, __) => const Divider(height: 1),
+                        separatorBuilder: (_, _) => const Divider(height: 1),
                         itemBuilder: (context, index) {
                           final person = state.favourites[index];
                           return Dismissible(

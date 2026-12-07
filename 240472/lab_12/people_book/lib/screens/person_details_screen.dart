@@ -41,7 +41,7 @@ class PersonDetailsScreen extends StatelessWidget {
                 width: 140,
                 height: 140,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const CircleAvatar(
+                errorBuilder: (_, _, _) => const CircleAvatar(
                   radius: 70,
                   child: Icon(Icons.person, size: 64),
                 ),

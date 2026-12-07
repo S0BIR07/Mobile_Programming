@@ -25,7 +25,7 @@ class PersonTile extends StatelessWidget {
           width: 48,
           height: 48,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => CircleAvatar(
+          errorBuilder: (_, _, _) => CircleAvatar(
             radius: 24,
             child: Text(person.firstName.isNotEmpty ? person.firstName[0] : '?'),
           ),
