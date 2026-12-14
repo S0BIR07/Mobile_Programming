@@ -13,7 +13,7 @@ class _DesignerDemoState extends State<DesignerDemo>
     with SingleTickerProviderStateMixin {
   late final AnimationController _lottie = AnimationController(vsync: this);
   bool _liked = false;
-  SMIInput<bool>? _riveToggle;
+  SMIInput<bool>? _riveBool;
   SMITrigger? _riveTrigger;
 
   @override
@@ -34,12 +34,12 @@ class _DesignerDemoState extends State<DesignerDemo>
   void _onRiveInit(Artboard artboard) {
     final smName = artboard.stateMachines.isNotEmpty
         ? artboard.stateMachines.first.name
-        : 'State Machine 1';
+        : 'bumpy';
     final controller = StateMachineController.fromArtboard(artboard, smName);
     if (controller != null) {
       artboard.addController(controller);
       for (final input in controller.inputs) {
-        if (input is SMIInput<bool>) _riveToggle = input;
+        if (input is SMIInput<bool>) _riveBool = input;
         if (input is SMITrigger) _riveTrigger = input;
       }
     }
@@ -52,7 +52,10 @@ class _DesignerDemoState extends State<DesignerDemo>
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('Lottie Like Button (tap to toggle forward/reverse)'),
+          Text(
+            _liked ? 'Lottie: Liked (tap to unlike)' : 'Lottie: Tap circle to like',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           GestureDetector(
             onTap: _toggleLike,
             child: Lottie.asset(
@@ -64,8 +67,12 @@ class _DesignerDemoState extends State<DesignerDemo>
               },
             ),
           ),
-          const SizedBox(height: 24),
-          const Text('Rive State Machine'),
+          const Divider(height: 32),
+          Text(
+            'Rive: State Machine Asset',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
           SizedBox(
             height: 240,
             child: RiveAnimation.asset(
@@ -75,14 +82,15 @@ class _DesignerDemoState extends State<DesignerDemo>
             ),
           ),
           const SizedBox(height: 12),
-          FilledButton(
+          FilledButton.icon(
             onPressed: () {
-              if (_riveToggle != null) {
-                _riveToggle!.value = !_riveToggle!.value;
+              if (_riveBool != null) {
+                _riveBool!.value = !_riveBool!.value;
               }
               _riveTrigger?.fire();
             },
-            child: const Text('Trigger Rive State Machine Input'),
+            icon: const Icon(Icons.bolt),
+            label: const Text('Trigger Rive State Machine'),
           ),
         ],
       ),
